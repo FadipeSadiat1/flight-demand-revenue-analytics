@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="flight_demand.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="6185"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="flights" custom_title="0" dock_id="3" table="4,7:mainflights"/><dock_state state="000000ff00000000fd00000001000000020000024800000213fc0100000003fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000000002480000000000000000fb000000160064006f0063006b00420072006f00770073006500330100000000000002480000013300ffffff000002480000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="flights" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="93"/><column index="2" value="77"/><column index="3" value="107"/><column index="4" value="116"/><column index="5" value="93"/><column index="6" value="124"/><column index="7" value="93"/><column index="8" value="85"/><column index="9" value="130"/><column index="10" value="138"/><column index="11" value="85"/><column index="12" value="85"/><column index="13" value="114"/><column index="14" value="83"/><column index="15" value="74"/><column index="16" value="75"/><column index="17" value="110"/><column index="18" value="54"/><column index="19" value="44"/><column index="20" value="78"/><column index="21" value="117"/><column index="22" value="74"/><column index="23" value="136"/><column index="24" value="74"/><column index="25" value="120"/><column index="26" value="154"/><column index="27" value="82"/><column index="28" value="103"/><column index="29" value="85"/><column index="30" value="114"/><column index="31" value="82"/><column index="32" value="108"/><column index="33" value="93"/><column index="34" value="124"/><column index="35" value="94"/><column index="36" value="89"/><column index="37" value="66"/><column index="38" value="85"/><column index="39" value="95"/><column index="40" value="89"/><column index="41" value="118"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">--First, explore and check the database
+-- List the tables in the database
+
+SELECT *
+FROM flights
+LIMIT 10;
+
+--Q1. Which airlines have the highest flight-record volume and total booked seats?
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(booked_seats), 2) AS avg_booked_seats_per_record
+FROM flights
+GROUP BY airline
+ORDER BY total_booked_seats DESC;
+
+--Q2. Which origin-to-destination routes have the highest booked-seat demand?
+SELECT
+    route_origin,
+    route_destination,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(route_popularity_score), 2) AS avg_route_popularity
+FROM flights
+GROUP BY route_origin, route_destination
+ORDER BY total_booked_seats DESC
+LIMIT 15;
+
+--Q3. Which months and seasons have the highest flight activity and booked-seat demand?
+-- Demand by month number
+SELECT
+    month,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price
+FROM flights
+GROUP BY month
+ORDER BY total_booked_seats DESC;
+
+-- Demand by season
+SELECT
+    season,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats
+FROM flights
+GROUP BY season
+ORDER BY total_booked_seats DESC;
+
+--Q4. How does average ticket pricing vary across airlines and ticket classes?
+SELECT
+    airline,
+    ticket_class,
+    COUNT(*) AS flight_records,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price,
+    MIN(ticket_price) AS minimum_ticket_price,
+    MAX(ticket_price) AS maximum_ticket_price
+FROM flights
+GROUP BY airline, ticket_class
+ORDER BY average_ticket_price DESC;
+
+--Q5. Which booking channels account for the most flight records and booked seats?
+SELECT
+    booking_channel,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price
+FROM flights
+GROUP BY booking_channel
+ORDER BY total_booked_seats DESC;
+
+--Q6. What proportion of records are flagged as overbooked, overall and by airline?
+-- Overall overbooking rate
+SELECT
+    COUNT(*) AS total_records,
+    SUM(is_overbooked) AS overbooked_records,
+    ROUND(
+        100.0 * SUM(is_overbooked) / COUNT(*),
+        2
+    ) AS overbooking_rate_pct
+FROM flights;
+ 
+-- Overbooking rate by airline
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(is_overbooked) AS overbooked_records,
+    ROUND(100.0 * AVG(is_overbooked), 2) AS overbooking_rate_pct
+FROM flights
+GROUP BY airline
+ORDER BY overbooking_rate_pct DESC;
+
+--Q7. How do predicted no-show flags vary by airline and booking lead-time category?
+-- Predicted no-show rate by airline
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(predicted_no_show) AS predicted_no_show_records,
+    ROUND(100.0 * AVG(predicted_no_show), 2) AS predicted_no_show_rate_pct
+FROM flights
+GROUP BY airline
+ORDER BY predicted_no_show_rate_pct DESC;
+ 
+-- Predicted no-show rate by booking lead-time category
+SELECT
+    lead_time_bucket,
+    COUNT(*) AS flight_records,
+    SUM(predicted_no_show) AS predicted_no_show_records,
+    ROUND(100.0 * AVG(predicted_no_show), 2) AS predicted_no_show_rate_pct
+FROM flights
+GROUP BY lead_time_bucket
+ORDER BY predicted_no_show_rate_pct DESC;
+ 
+-- Route-level comparison, including routes with at least 20 records
+SELECT
+    route_origin,
+    route_destination,
+    COUNT(*) AS flight_records,
+    ROUND(100.0 * AVG(predicted_no_show), 2) AS predicted_no_show_rate_pct
+FROM flights
+GROUP BY route_origin, route_destination
+HAVING COUNT(*) &gt;= 20
+ORDER BY predicted_no_show_rate_pct DESC
+LIMIT 15;
+
+ 
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
