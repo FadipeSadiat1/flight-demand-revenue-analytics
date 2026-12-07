@@ -1,0 +1,126 @@
+--First, explore and check the database
+-- List the tables in the database
+
+SELECT *
+FROM flights
+LIMIT 10;
+
+--Q1. Which airlines have the highest flight-record volume and total booked seats?
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(booked_seats), 2) AS avg_booked_seats_per_record
+FROM flights
+GROUP BY airline
+ORDER BY total_booked_seats DESC;
+
+--Q2. Which origin-to-destination routes have the highest booked-seat demand?
+SELECT
+    route_origin,
+    route_destination,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(route_popularity_score), 2) AS avg_route_popularity
+FROM flights
+GROUP BY route_origin, route_destination
+ORDER BY total_booked_seats DESC
+LIMIT 15;
+
+--Q3. Which months and seasons have the highest flight activity and booked-seat demand?
+-- Demand by month number
+SELECT
+    month,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price
+FROM flights
+GROUP BY month
+ORDER BY total_booked_seats DESC;
+
+-- Demand by season
+SELECT
+    season,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats
+FROM flights
+GROUP BY season
+ORDER BY total_booked_seats DESC;
+
+--Q4. How does average ticket pricing vary across airlines and ticket classes?
+SELECT
+    airline,
+    ticket_class,
+    COUNT(*) AS flight_records,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price,
+    MIN(ticket_price) AS minimum_ticket_price,
+    MAX(ticket_price) AS maximum_ticket_price
+FROM flights
+GROUP BY airline, ticket_class
+ORDER BY average_ticket_price DESC;
+
+--Q5. Which booking channels account for the most flight records and booked seats?
+SELECT
+    booking_channel,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price
+FROM flights
+GROUP BY booking_channel
+ORDER BY total_booked_seats DESC;
+
+--Q6. What proportion of records are flagged as overbooked, overall and by airline?
+-- Overall overbooking rate
+SELECT
+    COUNT(*) AS total_records,
+    SUM(is_overbooked) AS overbooked_records,
+    ROUND(
+        100.0 * SUM(is_overbooked) / COUNT(*),
+        2
+    ) AS overbooking_rate_pct
+FROM flights;
+ 
+-- Overbooking rate by airline
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(is_overbooked) AS overbooked_records,
+    ROUND(100.0 * AVG(is_overbooked), 2) AS overbooking_rate_pct
+FROM flights
+GROUP BY airline
+ORDER BY overbooking_rate_pct DESC;
+
+--Q7. How do predicted no-show flags vary by airline and booking lead-time category?
+-- Predicted no-show rate by airline
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(predicted_no_show) AS predicted_no_show_records,
+    ROUND(100.0 * AVG(predicted_no_show), 2) AS predicted_no_show_rate_pct
+FROM flights
+GROUP BY airline
+ORDER BY predicted_no_show_rate_pct DESC;
+ 
+-- Predicted no-show rate by booking lead-time category
+SELECT
+    lead_time_bucket,
+    COUNT(*) AS flight_records,
+    SUM(predicted_no_show) AS predicted_no_show_records,
+    ROUND(100.0 * AVG(predicted_no_show), 2) AS predicted_no_show_rate_pct
+FROM flights
+GROUP BY lead_time_bucket
+ORDER BY predicted_no_show_rate_pct DESC;
+ 
+-- Route-level comparison, including routes with at least 20 records
+SELECT
+    route_origin,
+    route_destination,
+    COUNT(*) AS flight_records,
+    ROUND(100.0 * AVG(predicted_no_show), 2) AS predicted_no_show_rate_pct
+FROM flights
+GROUP BY route_origin, route_destination
+HAVING COUNT(*) >= 20
+ORDER BY predicted_no_show_rate_pct DESC
+LIMIT 15;
+
+ 
