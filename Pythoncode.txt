@@ -1,0 +1,55 @@
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Identify the main project folder
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+
+# Define file locations
+CSV_FILE = PROJECT_DIR / "data" / "flight_demand.csv"
+OUTPUT_DIR = PROJECT_DIR / "visualisations"
+
+# Create the output folder if it does not exist
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Load the dataset
+df = pd.read_csv(CSV_FILE)
+
+# Analyse booking channels
+q5 = (
+    df.groupby("booking_channel")
+    .agg(
+        flight_records=("flight_id", "count"),
+        total_booked_seats=("booked_seats", "sum")
+    )
+    .sort_values("total_booked_seats", ascending=False)
+)
+
+# Display the results
+print("\nQ5 - BOOKING CHANNEL ANALYSIS")
+print(q5)
+
+# Create a chart showing booked seats by booking channel
+sns.set_theme()
+
+q5["total_booked_seats"].plot(
+    kind="bar",
+    title="Total Booked Seats by Booking Channel",
+    figsize=(9, 5)
+)
+
+plt.xlabel("Booking Channel")
+plt.ylabel("Total Booked Seats")
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+# Save the chart
+plt.savefig(OUTPUT_DIR / "05_booking_channels.png")
+plt.close()
+
+# Export the analysis results to CSV
+q5.to_csv(OUTPUT_DIR / "q5_booking_channels.csv")
+
+print("\nAnalysis completed successfully!")
+print(f"Results saved in: {OUTPUT_DIR}")
