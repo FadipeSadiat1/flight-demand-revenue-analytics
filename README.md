@@ -1,67 +1,144 @@
-## Flight Demand & Booking Channel Analytics
-## Project Overview
-This project explores airline flight demand and booking channel performance using SQL and Python. It analyses a dataset containing 50,000 flight records to identify patterns in airline activity, route demand, seasonal travel and booking channel performance.
+## Flight Demand Intelligence: Analysing Airline Capacity, Route Dynamics & Customer Booking Behaviour
+Project Summary
 
-The objective is to demonstrate how data analytics can transform raw flight data into meaningful business insights that support airline planning, commercial decision-making and operational strategy.
+Airlines continuously balance route profitability, seat utilisation, customer demand, and booking channel effectiveness. Understanding where passengers travel, when demand increases, and how customers book flights is essential for improving commercial performance and operational planning.
 
-The project combines SQL-based data exploration and aggregation with Python-based analysis and visualisation.
+This project investigates 50,000 airline flight records using SQL and Python to uncover demand patterns across airlines, routes, seasons, and customer booking channels.
 
-## Business Objectives
-The analysis addresses four key business questions:
+Rather than focusing solely on flight activity, the analysis evaluates how demand is distributed throughout the airline network and how booking behaviour contributes to overall seat demand.
 
-Airline Performance: Which airlines have the highest flight-record volume and total booked seats?
+The project demonstrates an end-to-end analytics workflow including database exploration, SQL business analysis, data aggregation, visualisation, and insight generation.
 
-Route Demand: Which origin-to-destination routes have the highest booked-seat demand?
+## Business Scenario
 
-Seasonal Demand: Which months and seasons have the highest flight activity and booked-seat demand?
+Imagine you are working as a Junior Data Analyst within an airline commercial planning team.
 
-Booking Channel Performance: Which booking channels account for the highest flight-record volume and total booked seats?
+Management wants answers to several strategic questions:
 
-## Tools and Technologies
-SQL (SQLite): Data exploration, aggregation, filtering and business analysis.
+Which airlines are generating the greatest seat demand?
+Which routes consistently attract the highest booking volumes?
+During which periods does demand peak?
+Which customer booking channels contribute most to airline sales activity?
 
-DB Browser for SQLite: Database inspection and execution of SQL queries.
+Addressing these questions can support:
 
-Python: Data analysis and visualisation.
+Capacity planning
+Revenue optimisation
+Marketing investment decisions
+Customer acquisition strategies
+Seasonal scheduling decisions
 
-Pandas: Data loading, grouping and aggregation.
+## Analytical Objectives
 
-Matplotlib: Data visualisation.
+The project focuses on four key areas of airline demand intelligence.
 
-Seaborn: Visual presentation of analytical results.
+1. Airline Demand Assessment
 
-GitHub: Project documentation, version control and portfolio presentation.
+Evaluate airline performance using:
 
-## Dataset Description
-The dataset contains 50,000 flight records with information covering:
+Flight-record volume
+Total booked seats
 
-Airline and aircraft details
+The objective is to determine whether operational activity aligns with passenger demand.
 
-Flight origins and destinations
+2. Route Demand Analysis
 
-Route distance and duration
+Identify routes that attract the highest booking volumes and compare demand concentration across international route networks.
 
-Seat capacity and booked seats
+The objective is to highlight potential priority routes for capacity allocation.
 
-Ticket prices and ticket classes
+3. Travel Seasonality Analysis
 
-Flight dates and seasonal indicators
+Investigate monthly and seasonal demand patterns to understand:
 
-Booking channels and booking types
+Demand fluctuations
+Peak travel periods
+Seasonal booking trends
 
+The objective is to support resource planning and scheduling decisions.
+
+4. Booking Channel Intelligence
+
+Assess how customers interact with different booking channels:
+
+Website
+Mobile App
+Travel Agent
+Corporate Booking
+
+The objective is to understand channel contribution and customer purchasing behaviour.
+
+## Technology Stack
+
+Category	Technology
+Database	SQLite
+Query Language	SQL
+Programming Language	Python
+Data Manipulation	Pandas
+Visualisation	Matplotlib
+Statistical Graphics	Seaborn
+Version Control	Git & GitHub
+
+## Dataset Overview
+
+The analysis uses a dataset containing 50,000 flight records.
+
+The data includes:
+
+Airline information
+Origin airport
+Destination airport
+Aircraft type
+Seat capacity
+Booked seats
+Flight duration
+Ticket pricing
+Cabin class
+Booking channel
 Customer loyalty indicators
+Weather conditions
+Economic indicators
+Occupancy metrics
+Important Note
 
-Weather and economic indicators
+Each row represents a flight record.
 
-Flight occupancy and overbooking indicators
+The data does not represent individual passengers or separate ticket purchases.
 
-The dataset is used to explore airline demand patterns and booking channel performance.
+Therefore:
 
-Important: Each row represents a flight record. The number of flight records should not be interpreted as the number of individual passengers or individual ticket transactions.
+Flight-record counts should not be interpreted as passenger counts.
+Seat demand is evaluated using the booked seats metric.
 
-## Project Structure
+## Project Workflow
+
+Raw Flight Dataset
+        │
+        ▼
+Data Validation & Exploration
+        │
+        ▼
+SQLite Database Creation
+        │
+        ▼
+SQL Business Analysis
+        │
+        ▼
+Data Aggregation
+        │
+        ▼
+Python Analysis
+        │
+        ▼
+Visualisation
+        │
+        ▼
+Business Insights & Recommendations
+
+## Repository Structure
+
 Flight-Demand-Revenue-Analytics/
-│
+ 
 ├── data/
 │   ├── flight_demand.csv
 │   └── flight_demand.db
@@ -81,133 +158,152 @@ Flight-Demand-Revenue-Analytics/
 │
 ├── README.md
 └── requirements.txt
-## Key Findings
-1. Airline Performance
-United recorded the highest total booked seats, with 1,540,456 seats across 7,340 flight records.
 
-Emirates recorded the highest number of flight records, with 7,350 records.
+## Key Insights
 
-This demonstrates why airline performance should be assessed using multiple indicators rather than flight-record volume alone.
+Airline Demand Leaders
 
-2. Route Demand
-Among the displayed query results, Los Angeles–Bangkok recorded the highest booked-seat demand, with 1,056,012 booked seats across 5,000 flight records.
+Analysis revealed notable differences between airline activity and demand generation.
 
-Other high-demand routes included:
+Key Observation
+Emirates recorded the highest number of flight records.
+United generated the highest volume of booked seats.
 
-Sydney–Dubai
+Business Interpretation
 
-Dubai–London
+High operational activity does not automatically translate into higher passenger demand.
 
-Toronto–Amsterdam
+Evaluating both metrics provides a more comprehensive view of performance.
 
-Tokyo–Los Angeles
+## Route Network Demand
 
-These findings identify routes that may deserve closer attention when evaluating capacity allocation and commercial opportunities.
+Several routes consistently accumulated the largest booking volumes.
 
-3. Seasonal Demand
-July recorded the highest monthly booked-seat demand, with 1,004,956 booked seats.
+High-Demand Routes
+Los Angeles → Bangkok
+Sydney → Dubai
+Dubai → London
+Toronto → Amsterdam
+Tokyo → Los Angeles
+Business Interpretation
 
-December followed with 1,003,349 booked seats.
+These routes may represent important commercial corridors where capacity and pricing strategies deserve closer evaluation.
 
-At the seasonal level, Autumn recorded the highest total booked seats, with 2,969,562 seats.
+## Seasonal Travel Patterns
 
-However, Summer recorded the highest number of flight records. This distinction highlights the importance of analysing both flight activity and booked-seat demand.
+Demand varied significantly throughout the year.
 
-4. Booking Channel Performance
-The Python analysis identified the Website as the leading booking channel.
+Monthly Demand
+July generated the highest booked-seat demand.
+December recorded the second-highest demand.
+Seasonal Demand
+Autumn produced the highest booked-seat volume.
+Summer recorded the highest number of flight records.
+Business Interpretation
 
+Operational activity and passenger demand are not always aligned.
+
+Airlines may benefit from combining both indicators when planning schedules and fleet allocation.
+
+Customer Booking Behaviour
+
+Digital channels dominated booking activity.
+
+Booking Channel Performance
 Booking Channel	Flight Records	Total Booked Seats
 Website	22,347	4,678,435
 App	14,982	3,141,863
 Agent	7,606	1,601,378
 Corporate	5,065	1,060,952
-The Website accounted for the highest flight-record volume and booked-seat total, followed by the App.
+Business Interpretation
 
-This suggests that digital booking channels are important areas for continued commercial attention.
+The Website and Mobile App generated the majority of demand, highlighting the strategic importance of digital booking experiences.
+
+Example SQL Analysis
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats
+FROM flight_demand
+GROUP BY airline
+ORDER BY total_booked_seats DESC;
+
+This query ranks airlines based on total booked-seat demand rather than operational activity alone.
 
 ## Business Recommendations
-Based on the analysis:
 
-Airline Performance: Airlines should monitor both flight activity and booked-seat demand when evaluating performance and planning capacity.
+Capacity Planning
 
-Route Planning: Routes with consistently high booked-seat demand should receive attention during capacity and scheduling decisions.
+Prioritise continuous monitoring of booked-seat demand alongside flight activity when making network planning decisions.
 
-Seasonal Planning: Historical monthly and seasonal demand patterns can support better scheduling and resource allocation.
+Route Optimisation
 
-Digital Booking Strategy: Airlines should continue evaluating their website and mobile application booking channels to understand customer booking behaviour and identify opportunities for improvement.
+Evaluate high-demand routes for opportunities involving:
 
-## How to Run This Project
-Step 1: Download or Clone the Repository
-Download this repository to your computer or clone it using Git:
+Additional frequencies
+Larger aircraft deployment
+Revenue optimisation initiatives
+Seasonal Scheduling
 
-git clone https://github.com/YOUR-USERNAME/flight-demand-revenue-analytics.git
-Replace YOUR-USERNAME with your GitHub username.
+Leverage historical demand trends to improve:
 
-Step 2: Explore the SQLite Database
-Open data/flight_demand.db using DB Browser for SQLite.
+Fleet allocation
+Crew scheduling
+Marketing campaigns
+Digital Channel Strategy
 
-Navigate to the Execute SQL tab to run the queries contained in the sql folder.
-
-Start with:
-
-01_database_exploration.sql
-
-02_airline_analysis.sql
-
-03_route_demand.sql
-
-04_seasonal_demand.sql
-
-Step 3: Set Up Python
-Ensure Python is installed on your computer.
-
-Open a terminal in the main project folder and install the required libraries:
-
-py -m pip install -r requirements.txt
-Step 4: Run the Python Analysis
-Execute:
-
-py scripts/booking_channel_analysis.py
-The script will analyse booking channel performance and automatically generate the following outputs inside the visualisations folder:
-
-05_booking_channels.png
-
-q5_booking_channels.csv
-
-## Project Limitations
-The analysis reflects the information available in the supplied dataset.
-
-Each row represents a flight record, not an individual passenger booking.
-
-The findings describe patterns in the dataset and should not automatically be interpreted as actual industry-wide airline performance.
-
-The analysis identifies associations and patterns; it does not establish causation.
+Given the dominance of Website and App bookings, airlines should continue investing in digital customer experiences and conversion optimisation.
 
 ## Skills Demonstrated
-SQL querying and data aggregation
 
-SQLite database exploration
-
-Data cleaning and preparation
-
+SQL
+Aggregation
+Filtering
+Grouping
+Sorting
+Business query development
+Python
+Data loading
+Data transformation
+Data aggregation
+Analytical reporting
+Visualisation
+Bar charts
+Comparative analysis
+Insight communication
+Analytics
 Exploratory Data Analysis (EDA)
+Business intelligence
+Trend identification
+Data storytelling
+Professional Skills
+Analytical thinking
+Business interpretation
+Documentation
+GitHub portfolio development
 
-Python data analysis
+## Project Limitations
 
-Data visualisation
+Findings are based solely on the provided dataset.
+Results should not be interpreted as real-world airline market performance.
+The project identifies patterns and associations rather than causal relationships.
+Each record represents a flight rather than an individual customer transaction.
+About the Author
 
-Business insight generation
+Sadiat Fadipe
 
-Analytical storytelling
+Aspiring Data Analyst with interests in:
 
-GitHub project documentation
+Business Intelligence
+SQL Analytics
+Data Visualisation
+Commercial Analytics
+Aviation and Transportation Data
+
+Tools Used: SQL, SQLite, Python, Pandas, Matplotlib, Seaborn
 
 ## Conclusion
-This project demonstrates how SQL and Python can be combined to investigate airline demand, route performance, seasonal travel patterns and booking channel activity.
 
-By translating raw flight records into structured analysis and actionable observations, the project showcases practical data analytics skills relevant to business intelligence, commercial analytics and data analyst roles.
+This project demonstrates how structured analytics can transform raw airline operational data into actionable business intelligence.
 
-Project: Flight Demand & Booking Channel Analytics
-Tools: SQL, SQLite, Python, Pandas, Matplotlib, Seaborn
-Author: Kayode Alatise
-Portfolio: GitHub Profile
+Using SQL for data exploration and Python for analytical reporting, the project highlights how demand patterns, route dynamics, seasonality, and customer booking behaviour can support more informed commercial and operational decision-making.
